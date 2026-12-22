@@ -434,6 +434,9 @@
     document.body.style.overflow = 'hidden';
     document.title = sentence(p.title || 'Propiedad') + ' – CH.Prop';
     if (!fromUrl) history.pushState({ propiedad: p.id }, '', '/?propiedad=' + encodeURIComponent(p.id));
+    // Medición: avisa a Google Tag Manager qué ficha se abrió (evento ver_propiedad en GA4)
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'ver_propiedad', propiedad_id: String(p.id), propiedad_titulo: sentence(p.title || 'Propiedad'), propiedad_precio: price(p) });
     setTimeout(() => $('#f-close').focus({ preventScroll: true }), 50);
   }
 
